@@ -28,7 +28,8 @@ kotlin {
 
 dependencies {
     implementation(projects.sharedUi)
-    implementation(compose.desktop.currentOs)
+    implementation(libs.compose.ui)
+    implementation(libs.compose.foundation)
     implementation(libs.compose.material3.adaptive)
     implementation(libs.koin.compose)
     implementation(libs.kotlinx.coroutines.swing)
