@@ -24,7 +24,11 @@ plugins {
 kotlin {
     android {
         namespace = "com.example.jetcaster.core.data"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
 
@@ -39,6 +43,7 @@ kotlin {
     // Browser target (WASM)
     wasmJs {
         browser()
+        binaries.executable()
     }
 
     sourceSets {
@@ -77,7 +82,7 @@ kotlin {
         wasmJsMain.dependencies {
             // The browser has no file system, so SQLite runs in a web worker with OPFS
             implementation(libs.androidx.sqlite.web)
-            implementation(npm("sqlite-wasm-worker", layout.projectDirectory.dir("worker").asFile))
+            npm("sqlite-wasm-worker", layout.projectDirectory.dir("worker").asFile)
             implementation(libs.kotlinx.browser)
             implementation(libs.kotlinx.coroutines.core.wasm.js)
         }
