@@ -10,7 +10,11 @@ plugins {
 kotlin {
     android {
         namespace = "com.example.jetcaster.sharedui"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
 
         compilerOptions {
@@ -41,6 +45,7 @@ kotlin {
     // Browser target (WASM)
     wasmJs {
         browser()
+        binaries.executable()
     }
 
     sourceSets {
@@ -95,7 +100,8 @@ kotlin {
 
         jvmMain.dependencies {
             implementation(libs.kotlinx.coroutines.swing)
-            implementation(compose.desktop.currentOs)
+            implementation(libs.compose.ui)
+        implementation(libs.compose.foundation)
             implementation(libs.coil.network.okhttp)
         }
 
